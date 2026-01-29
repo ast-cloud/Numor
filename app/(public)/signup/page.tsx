@@ -37,7 +37,7 @@ const Signup = () => {
       if (result.success) {
         toast({
           title: "Success",
-          description: "Account created successfully! Please login.",
+          description: "Account created successfully! Launching dashboard...",
         });
         router.push("/sme/dashboard");
       } else {
