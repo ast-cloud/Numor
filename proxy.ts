@@ -17,6 +17,7 @@ export function proxy(request: NextRequest) {
     const accessToken = request.cookies.get('access_token')?.value;
     
     if (!accessToken) {
+      console.log('No access token found, redirecting to login.');
       return NextResponse.redirect(new URL('/login', request.url));
     }
     
