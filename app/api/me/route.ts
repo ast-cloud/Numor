@@ -1,7 +1,7 @@
 export async function GET(request: Request) {
-  const cookie = request.headers.get("cookie");
+
   console.log("Cookies : ", request.headers);
-  const res = await fetch("http://localhost:4000/api/users/me", {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_HOST}/api/users/me`, {
     // credentials, headers, tokens — safe here
     cache: "no-store",
   });

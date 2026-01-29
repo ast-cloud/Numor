@@ -11,7 +11,7 @@ const smeUserNavItems = [
   { title: "Dashboard", url: "/sme/dashboard", icon: LayoutDashboard },
   { title: "Expenses", url: "/sme/expenses", icon: Receipt },
   { title: "Income", url: "/sme/income", icon: FileText },
-  { title: "CA Connect", url: "/dashboard/ca-connect", icon: Users }
+  { title: "CA Connect", url: "/sme/ca-connect", icon: Users }
 ];
 
 const caUserNavItems = [
@@ -35,7 +35,7 @@ const Sidebar = () => {
     
     (async () => {
       try {
-        const res = await fetch("http://localhost:4000/api/auth/logout", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_HOST}/api/auth/logout`, {
           method: "POST",
           credentials: "include"
         });
