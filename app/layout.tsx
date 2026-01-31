@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Numor",
+  title: "Numor - Finances made simple",
   description: "Simplify your finances",
 };
 
