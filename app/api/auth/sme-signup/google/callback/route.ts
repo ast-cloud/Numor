@@ -4,8 +4,12 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
 
+  const host = request.headers.get("host") || "numor.app";
+  const protocol = request.headers.get("x-forwarded-proto") || "https";
+  const origin = `${protocol}://${host}`;
+
   if (!code) {
-    return NextResponse.redirect(new URL("/login?error=missing_code", request.url));
+    return NextResponse.redirect(new URL("/login?error=missing_code", origin));
   }
 
   // POST the code to your backend
@@ -20,13 +24,13 @@ export async function GET(request: Request) {
   });
 
   if (!res.ok) {
-    return NextResponse.redirect(new URL("/login?error=google_auth_failed", request.url));
+    return NextResponse.redirect(new URL("/login?error=google_auth_failed", origin));
   }
 
   const backendCookies = res.headers.get("set-cookie");
 
   const response = NextResponse.redirect(
-    new URL("/sme/dashboard", request.url)
+    new URL("/sme/dashboard", origin)
   );
 
   if (backendCookies) {
